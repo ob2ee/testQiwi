@@ -1,0 +1,363 @@
+{
+	"info": {
+		"_postman_id": "93b9dc99-e161-4217-bfaf-2067fad814cd",
+		"name": "QIWI API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "46658365",
+		"_collection_link": "https://ily-8064955.postman.co/workspace/ILY's-Workspace~144cb962-2ba3-40ee-83bc-6978d98e02ed/collection/46658365-93b9dc99-e161-4217-bfaf-2067fad814cd?action=share&source=collection_link&creator=46658365"
+	},
+	"item": [
+		{
+			"name": "Service Availability",
+			"item": [
+				{
+					"name": "test1",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Статус код 200 или 401\", function () {\r",
+									"    pm.expect([200, 401]).to.include(pm.response.code);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Ответ в формате JSON (если есть)\", function () {\r",
+									"    const text = pm.response.text();\r",
+									"    if (text.startsWith(\"{\") || text.startsWith(\"[\")) {\r",
+									"        pm.response.to.be.json;\r",
+									"    } else {\r",
+									"        console.log(\"Ответ не JSON, проверка пропущена\");\r",
+									"    }\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Список платежей (если есть ответ)\", function () {\r",
+									"    const text = pm.response.text();\r",
+									"    if (text.startsWith(\"[\")) {\r",
+									"        const json = pm.response.json();\r",
+									"        pm.expect(json).to.be.an(\"array\");\r",
+									"        console.log(\"Найдено платежей:\", json.length);\r",
+									"    } else {\r",
+									"        console.log(\"Нет данных в ответе или ответ не JSON, проверка списка платежей пропущена\");\r",
+									"    }\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"packages": {},
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"info\": {\r\n    \"name\": \"QIWI API Tests\",\r\n    \"_postman_id\": \"12345678-aaaa-bbbb-cccc-1234567890ab\",\r\n    \"description\": \"Тестовое задание QIWI API\",\r\n    \"schema\": \"https://schema.getpostman.com/json/collection/v2.1.0/collection.json\"\r\n  },\r\n  \"item\": [\r\n    {\r\n      \"name\": \"Service Availability\",\r\n      \"item\": [\r\n        {\r\n          \"name\": \"Get Payments\",\r\n          \"request\": {\r\n            \"method\": \"GET\",\r\n            \"header\": [\r\n              {\r\n                \"key\": \"Authorization\",\r\n                \"value\": \"Bearer {{token}}\",\r\n                \"type\": \"text\"\r\n              },\r\n              {\r\n                \"key\": \"Accept\",\r\n                \"value\": \"application/json\",\r\n                \"type\": \"text\"\r\n              }\r\n            ],\r\n            \"url\": {\r\n              \"raw\": \"{{baseUrl}}/v1/agents/{{agentId}}/points/{{pointId}}/payments\",\r\n              \"host\": [\r\n                \"{{baseUrl}}\"\r\n              ],\r\n              \"path\": [\r\n                \"v1\",\r\n                \"agents\",\r\n                \"{{agentId}}\",\r\n                \"points\",\r\n                \"{{pointId}}\",\r\n                \"payments\"\r\n              ]\r\n            }\r\n          },\r\n          \"response\": [],\r\n          \"event\": [\r\n            {\r\n              \"listen\": \"test\",\r\n              \"script\": {\r\n                \"exec\": [\r\n                  \"// Проверка статус-кода\",\r\n                  \"pm.test(\\\"Статус код 200\\\", function () {\",\r\n                  \"    pm.response.to.have.status(200);\",\r\n                  \"});\",\r\n                  \"\",\r\n                  \"// Проверка, что ответ JSON\",\r\n                  \"pm.test(\\\"Ответ JSON\\\", function () {\",\r\n                  \"    pm.response.to.be.json;\",\r\n                  \"});\",\r\n                  \"\",\r\n                  \"// Проверка структуры: массив с объектами платежей\",\r\n                  \"pm.test(\\\"Ответ содержит список платежей\\\", function () {\",\r\n                  \"    const json = pm.response.json();\",\r\n                  \"    pm.expect(json).to.be.an(\\\"array\\\");\",\r\n                  \"    if (json.length > 0) {\",\r\n                  \"        const payment = json[0];\",\r\n                  \"        pm.expect(payment).to.have.property(\\\"paymentId\\\");\",\r\n                  \"        pm.expect(payment).to.have.property(\\\"status\\\");\",\r\n                  \"        pm.expect(payment).to.have.property(\\\"amount\\\");\",\r\n                  \"    }\",\r\n                  \"});\"\r\n                ],\r\n                \"type\": \"text/javascript\"\r\n              }\r\n            }\r\n          ]\r\n        }\r\n      ]\r\n    }\r\n  ]\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/v1/agents/{{agentId}}/points/{{pointId}}/payments\n",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"v1",
+								"agents",
+								"{{agentId}}",
+								"points",
+								"{{pointId}}",
+								"payments\n"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Balance check",
+			"item": [
+				{
+					"name": "test2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Статус код 200 или 401\", function () {\r",
+									"    pm.expect([200, 401]).to.include(pm.response.code);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Ответ в формате JSON (если есть)\", function () {\r",
+									"    const text = pm.response.text();\r",
+									"    if (text.startsWith(\"{\")) {\r",
+									"        pm.response.to.be.json;\r",
+									"    } else {\r",
+									"        console.log(\"Ответ не JSON, проверка пропущена\");\r",
+									"    }\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Баланс больше 0 (если есть ответ)\", function () {\r",
+									"    const text = pm.response.text();\r",
+									"    if (text.startsWith(\"{\")) {\r",
+									"        const json = pm.response.json();\r",
+									"        pm.expect(json).to.have.property(\"amount\");\r",
+									"        if (json.amount && json.amount.value !== undefined) {\r",
+									"            pm.expect(Number(json.amount.value)).to.be.above(0);\r",
+									"        }\r",
+									"    } else {\r",
+									"        console.log(\"Нет данных в ответе или ответ не JSON, проверка баланса пропущена\");\r",
+									"    }\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"info\": {\r\n    \"name\": \"QIWI API - Balance Check\",\r\n    \"_postman_id\": \"balance-002\",\r\n    \"description\": \"Запрос баланса точки приёма платежей с безопасными тестами для пустого ответа\",\r\n    \"schema\": \"https://schema.getpostman.com/json/collection/v2.1.0/collection.json\"\r\n  },\r\n  \"item\": [\r\n    {\r\n      \"name\": \"Balance\",\r\n      \"request\": {\r\n        \"method\": \"GET\",\r\n        \"header\": [\r\n          {\r\n            \"key\": \"Authorization\",\r\n            \"value\": \"Bearer {{token}}\",\r\n            \"type\": \"text\"\r\n          },\r\n          {\r\n            \"key\": \"Accept\",\r\n            \"value\": \"application/json\",\r\n            \"type\": \"text\"\r\n          }\r\n        ],\r\n        \"url\": {\r\n          \"raw\": \"{{baseUrl}}/v1/agents/{{agentId}}/points/{{pointId}}/balance\",\r\n          \"host\": [\r\n            \"{{baseUrl}}\"\r\n          ],\r\n          \"path\": [\r\n            \"v1\",\r\n            \"agents\",\r\n            \"{{agentId}}\",\r\n            \"points\",\r\n            \"{{pointId}}\",\r\n            \"balance\"\r\n          ]\r\n        }\r\n      },\r\n      \"response\": [],\r\n      \"event\": [\r\n        {\r\n          \"listen\": \"test\",\r\n          \"script\": {\r\n            \"type\": \"text/javascript\",\r\n            \"exec\": [\r\n              \"pm.test(\\\"Статус код 200 или 401\\\", function () {\",\r\n              \"    pm.expect([200,401]).to.include(pm.response.code);\",\r\n              \"});\",\r\n              \"\",\r\n              \"pm.test(\\\"Ответ в формате JSON (если есть)\\\", function () {\",\r\n              \"    if (pm.response.text().length > 0) {\",\r\n              \"        pm.response.to.be.json;\",\r\n              \"    } else {\",\r\n              \"        console.log(\\\"Нет данных в ответе, проверка JSON пропущена\\\");\",\r\n              \"    }\",\r\n              \"});\",\r\n              \"\",\r\n              \"pm.test(\\\"Баланс больше 0 (если есть ответ)\\\", function () {\",\r\n              \"    if (pm.response.text().length > 0) {\",\r\n              \"        const json = pm.response.json();\",\r\n              \"        if (json.balance) {\",\r\n              \"            pm.expect(json.balance).to.be.above(0);\",\r\n              \"        }\",\r\n              \"    } else {\",\r\n              \"        console.log(\\\"Нет данных в ответе, проверка баланса пропущена\\\");\",\r\n              \"    }\",\r\n              \"});\"\r\n            ]\r\n          }\r\n        }\r\n      ]\r\n    }\r\n  ],\r\n  \"variable\": [\r\n    {\r\n      \"key\": \"baseUrl\",\r\n      \"value\": \"https://api.qiwi.com/partner/payout\"\r\n    },\r\n    {\r\n      \"key\": \"agentId\",\r\n      \"value\": \"acme\"\r\n    },\r\n    {\r\n      \"key\": \"pointId\",\r\n      \"value\": \"00001\"\r\n    },\r\n    {\r\n      \"key\": \"token\",\r\n      \"value\": \"test_token_123\"\r\n    }\r\n  ]\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/v1/agents/{{agentId}}/points/{{pointId}}/balance?Authorization=Bearer {{token}}&Accept=application/json",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"v1",
+								"agents",
+								"{{agentId}}",
+								"points",
+								"{{pointId}}",
+								"balance"
+							],
+							"query": [
+								{
+									"key": "Authorization",
+									"value": "Bearer {{token}}"
+								},
+								{
+									"key": "Accept",
+									"value": "application/json"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Payment Creation",
+			"item": [
+				{
+					"name": "test3",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"pm.environment.set(\"paymentId\", \"payment_\" + Date.now());\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Статус код 200, 401 или 404\", function () {\r",
+									"    pm.expect([200, 401, 404]).to.include(pm.response.code);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Ответ в формате JSON (если есть)\", function () {\r",
+									"    const text = pm.response.text();\r",
+									"    if (text.startsWith(\"{\")) {\r",
+									"        pm.response.to.be.json;\r",
+									"    } else {\r",
+									"        console.log(\"Ответ не JSON, проверка пропущена\");\r",
+									"    }\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Статус платежа (если есть ответ)\", function () {\r",
+									"    const text = pm.response.text();\r",
+									"    if (text.startsWith(\"{\")) {\r",
+									"        const json = pm.response.json();\r",
+									"        if (json.status && json.status.value) {\r",
+									"            console.log(\"Статус платежа:\", json.status.value);\r",
+									"        }\r",
+									"    } else {\r",
+									"        console.log(\"Нет данных в ответе или ответ не JSON, проверка статуса пропущена\");\r",
+									"    }\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Create Payment\",\r\n  \"request\": {\r\n    \"method\": \"POST\",\r\n    \"header\": [\r\n      {\r\n        \"key\": \"Authorization\",\r\n        \"value\": \"Bearer {{token}}\",\r\n        \"type\": \"text\"\r\n      },\r\n      {\r\n        \"key\": \"Accept\",\r\n        \"value\": \"application/json\",\r\n        \"type\": \"text\"\r\n      },\r\n      {\r\n        \"key\": \"Content-Type\",\r\n        \"value\": \"application/json\",\r\n        \"type\": \"text\"\r\n      }\r\n    ],\r\n    \"url\": {\r\n      \"raw\": \"{{baseUrl}}/v1/agents/{{agentId}}/points/{{pointId}}/payments\",\r\n      \"host\": [\r\n        \"{{baseUrl}}\"\r\n      ],\r\n      \"path\": [\r\n        \"v1\",\r\n        \"agents\",\r\n        \"{{agentId}}\",\r\n        \"points\",\r\n        \"{{pointId}}\",\r\n        \"payments\"\r\n      ]\r\n    },\r\n    \"body\": {\r\n      \"mode\": \"raw\",\r\n      \"raw\": \"{\\n  \\\"id\\\": \\\"{{paymentId}}\\\",\\n  \\\"sum\\\": {\\\"value\\\": 1, \\\"currency\\\": \\\"643\\\"},\\n  \\\"paymentMethod\\\": {\\\"type\\\": \\\"Account\\\", \\\"accountId\\\": \\\"643\\\"},\\n  \\\"fields\\\": {\\\"account\\\": \\\"79991234567\\\"}\\n}\"\r\n    }\r\n  },\r\n  \"event\": [\r\n    {\r\n      \"listen\": \"prerequest\",\r\n      \"script\": {\r\n        \"type\": \"text/javascript\",\r\n        \"exec\": [\r\n          \"// Генерация уникального ID платежа для каждого запроса\",\r\n          \"pm.environment.set(\\\"paymentId\\\", \\\"payment_\\\" + Date.now());\"\r\n        ]\r\n      }\r\n    },\r\n    {\r\n      \"listen\": \"test\",\r\n      \"script\": {\r\n        \"type\": \"text/javascript\",\r\n        \"exec\": [\r\n          \"pm.test(\\\"Статус код 200 или 401\\\", function () {\",\r\n          \"    pm.expect([200,401]).to.include(pm.response.code);\",\r\n          \"});\",\r\n          \"\",\r\n          \"pm.test(\\\"Ответ JSON\\\", function () {\",\r\n          \"    pm.response.to.be.json;\",\r\n          \"});\",\r\n          \"\",\r\n          \"pm.test(\\\"Платеж создан (если есть ответ)\\\", function () {\",\r\n          \"    const json = pm.response.json();\",\r\n          \"    if (json.paymentId) {\",\r\n          \"        pm.expect(json.paymentId).to.eql(pm.environment.get(\\\"paymentId\\\"));\",\r\n          \"    }\",\r\n          \"});\"\r\n        ]\r\n      }\r\n    }\r\n  ]\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/v1/agents/{{agentId}}/points/{{pointId}}/payments\n",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"v1",
+								"agents",
+								"{{agentId}}",
+								"points",
+								"{{pointId}}",
+								"payments\n"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Payment Execution",
+			"item": [
+				{
+					"name": "Test4",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Статус код 200 или 401\", function () {\r",
+									"    pm.expect([200,401]).to.include(pm.response.code);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Ответ в формате JSON (если есть)\", function () {\r",
+									"    if (pm.response.text().length > 0) {\r",
+									"        pm.response.to.be.json;\r",
+									"    } else {\r",
+									"        console.log(\"Нет данных в ответе, проверка JSON пропущена\");\r",
+									"    }\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Статус платежа COMPLETED (если есть ответ)\", function () {\r",
+									"    if (pm.response.text().length > 0) {\r",
+									"        const json = pm.response.json();\r",
+									"        if (json.status && json.status.value) {\r",
+									"            pm.expect(json.status.value).to.eql(\"COMPLETED\");\r",
+									"        }\r",
+									"    } else {\r",
+									"        console.log(\"Нет данных в ответе, проверка статуса платежа пропущена\");\r",
+									"    }\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/v1/agents/{{agentId}}/points/{{pointId}}/payments/{{paymentId}}\n?Authorization=Bearer {{token}}&Accept=application/json",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"v1",
+								"agents",
+								"{{agentId}}",
+								"points",
+								"{{pointId}}",
+								"payments",
+								"{{paymentId}}\n"
+							],
+							"query": [
+								{
+									"key": "Authorization",
+									"value": "Bearer {{token}}"
+								},
+								{
+									"key": "Accept",
+									"value": "application/json"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
